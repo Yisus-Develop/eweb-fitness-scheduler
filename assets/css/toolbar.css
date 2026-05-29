@@ -1,0 +1,30 @@
+/* EWEB Scheduler — Print Toolbar
+ * Scope: print button and toolbar container at the bottom of the schedule.
+ */
+
+.eweb-fitness-toolbar {
+	display:         flex;
+	justify-content: center;
+	margin-top:      2rem;
+}
+
+.eweb-fitness-print-btn {
+	display:       flex;
+	align-items:   center;
+	gap:           0.5rem;
+	background:    transparent;
+	border:        1px solid var(--eweb-muted);
+	color:         var(--eweb-text);
+	padding:       0.5rem 1rem;
+	border-radius: var(--radius);
+	font-size:     0.875rem;
+	font-weight:   500;
+	cursor:        pointer;
+	transition:    all 0.2s ease;
+}
+
+.eweb-fitness-print-btn:hover {
+	background:   var(--eweb-text);
+	color:        #fff;
+	border-color: var(--eweb-text);
+}

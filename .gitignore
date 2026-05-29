@@ -1,0 +1,16 @@
+# System files
+.DS_Store
+Thumbs.db
+
+# Private files / Sample Data
+gym_classes*.csv
+*-export-*.csv
+
+# Ignore logs
+*.log
+
+# Allow the specific sample model
+!sample-schedule.csv
+
+# AI Artifacts or local zips
+*.zip

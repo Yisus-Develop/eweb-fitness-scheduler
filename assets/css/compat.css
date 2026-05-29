@@ -1,0 +1,36 @@
+/* EWEB Scheduler — Elementor/Third-party Compatibility
+ * Scope: fixes for Elementor pricing ribbon and any Elementor section
+ *        wrapping the schedule. Uses :has() (supported in all modern browsers).
+ *
+ * NOTE: !important is intentional here — Elementor injects inline styles
+ *       with high specificity. Without !important these rules would be ignored.
+ */
+
+/* ── Pricing card ribbon (MAIS PROCURADO) ───────────────────────────────── */
+
+/* Ensure the card wrapper does not clip the overflowing ribbon */
+*:has(> .eweb-ribbon),
+*:has(> div > .eweb-ribbon) {
+	overflow: visible !important;
+	position: relative !important;
+}
+
+/* Center the ribbon badge and float it above the card top edge */
+.eweb-ribbon {
+	position:   absolute !important;
+	top:        -15px !important;
+	left:       50% !important;
+	transform:  translateX(-50%) !important;
+	margin:     0 !important;
+	z-index:    10 !important;
+	text-align: center !important;
+	white-space: nowrap;
+}
+
+/* ── Elementor section helper ───────────────────────────────────────────── */
+
+/* Optional: fixes bottom paragraph spacing inside Elementor text widgets
+   that wrap the schedule section. Remove if not needed on your site. */
+.eweb-horario-sec p {
+	margin-bottom: 1rem;
+}

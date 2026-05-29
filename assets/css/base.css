@@ -1,0 +1,23 @@
+/* EWEB Scheduler — Variables & Base Wrap
+ * Scope: CSS custom properties and the root container.
+ */
+
+:root {
+	--eweb-bg:      hsl(90, 100%, 95%);
+	--eweb-card:    hsl(0, 0%, 100%);
+	--eweb-text:    hsl(0, 0%, 15%);
+	--eweb-muted:   hsl(0, 0%, 45%);
+	--font-display: 'Bebas Neue', sans-serif;
+	--font-body:    'Inter', sans-serif;
+	--radius:       0.5rem;
+}
+
+.eweb-fitness-wrap {
+	font-family:   var(--font-body);
+	color:         var(--eweb-text);
+	background:    var(--eweb-bg);
+	padding:       2rem 1rem;
+	border-radius: var(--radius);
+	max-width:     1200px;
+	margin:        0 auto;
+}

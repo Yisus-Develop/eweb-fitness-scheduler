@@ -1,0 +1,256 @@
+/* EWEB Fit&Fun Scheduler - Native CSS */
+
+:root {
+	--eweb-bg: hsl(90, 100%, 95%);
+	--eweb-card: hsl(0, 0%, 100%);
+	--eweb-text: hsl(0, 0%, 15%);
+	--eweb-muted: hsl(0, 0%, 45%);
+	--font-display: 'Bebas Neue', sans-serif;
+	--font-body: 'Inter', sans-serif;
+	--radius: 0.5rem;
+}
+
+.eweb-fitness-wrap {
+	font-family: var(--font-body);
+	color: var(--eweb-text);
+	background: var(--eweb-bg);
+	padding: 2rem 1rem;
+	border-radius: var(--radius);
+	max-width: 1200px;
+	margin: 0 auto;
+}
+
+/* Filter Bar */
+.eweb-fitness-filterbar {
+	background: var(--eweb-card);
+	padding: 1rem;
+	border-radius: var(--radius);
+	box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05);
+	margin-bottom: 2rem;
+	text-align: center;
+}
+
+.eweb-fitness-filter-label {
+	font-size: 0.875rem;
+	font-weight: 500;
+	color: var(--eweb-muted);
+	margin: 0 0 0.75rem 0;
+}
+
+.eweb-fitness-filter-pills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	justify-content: center;
+}
+
+.eweb-pill {
+	border: none;
+	background: hsl(82, 30%, 90%);
+	color: var(--eweb-muted);
+	padding: 0.5rem 1rem;
+	border-radius: 9999px;
+	font-size: 0.875rem;
+	font-weight: 700;
+	cursor: pointer;
+	transition: all 0.2s ease;
+	font-family: var(--font-body);
+}
+
+.eweb-pill:hover {
+	background: hsl(82, 30%, 85%);
+}
+
+.eweb-pill-active {
+	box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+	transform: scale(1.05);
+}
+
+.eweb-pill-active[data-type="all"] {
+	background: hsl(82, 77%, 45%);
+	color: #fff;
+}
+
+/* Grid Layout */
+.eweb-fitness-grid {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+.eweb-fitness-weekdays {
+	display: grid;
+	grid-template-columns: repeat(1, 1fr);
+	gap: 0.5rem;
+}
+
+@media (min-width: 640px) {
+	.eweb-fitness-weekdays { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 768px) {
+	.eweb-fitness-weekdays { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 1024px) {
+	.eweb-fitness-weekdays { grid-template-columns: repeat(5, 1fr); }
+}
+
+.eweb-fitness-weekend {
+	display: grid;
+	grid-template-columns: repeat(1, 1fr);
+	gap: 0.5rem;
+	max-width: 28rem;
+	margin: 0 auto;
+}
+
+@media (min-width: 640px) {
+	.eweb-fitness-weekend { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Day Column */
+.eweb-day-col {
+	background: var(--eweb-card);
+	border-radius: var(--radius);
+	padding: 0.5rem;
+	box-shadow: 0 1px 3px 0 rgba(0,0,0,0.1);
+}
+
+.eweb-day-title {
+	font-family: var(--font-display);
+	font-size: 1.5rem;
+	text-align: center;
+	margin: 0 0 1rem 0;
+	padding-bottom: 0.5rem;
+	border-bottom: 2px solid hsl(0, 0%, 90%);
+	letter-spacing: 0.05em;
+}
+
+/* Class Card */
+.eweb-class-card {
+	border-radius: 0.375rem;
+	overflow: hidden;
+	margin-bottom: 0.7rem;
+	transition: all 0.2s ease;
+	background: var(--eweb-card);
+	position: relative;
+}
+
+.eweb-class-card:hover {
+	transform: scale(1.05);
+	box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+	position: relative;
+	z-index: 10;
+}
+
+.eweb-card-time {
+	text-align: center;
+	padding: 0.3rem 0.4rem;
+	font-size: 0.8rem;
+	font-weight: 600;
+	color: var(--eweb-muted);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.eweb-card-body {
+	padding: 0.4rem 0.5rem;
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	min-width: 0;
+}
+
+.eweb-card-studio {
+	width: 1.25rem;
+	height: 1.25rem;
+	border-radius: 9999px;
+	background: rgba(255,255,255,0.25);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 0.75rem;
+	font-weight: 700;
+	flex-shrink: 0;
+}
+
+.eweb-card-name {
+	font-weight: 700;
+	font-size: 0.85rem;
+	letter-spacing: 0.025em;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	display: block;
+}
+
+.eweb-horario-sec p {
+	margin-bottom: 1rem;
+}
+
+/* Pricing Ribbon Fixes */
+*:has(> .eweb-ribbon),
+*:has(> div > .eweb-ribbon) {
+	overflow: visible !important;
+	position: relative !important;
+}
+
+.eweb-ribbon {
+	position: absolute !important;
+	top: -15px !important;
+	left: 50% !important;
+	transform: translateX(-50%) !important;
+	margin: 0 !important;
+	z-index: 10 !important;
+}
+
+/* Studio filter pills — moved from inline JS */
+.eweb-pill-studio {
+	background: #f1f5f9;
+	border: 1px solid #e2e8f0;
+	color: #4b5563;
+	padding: 6px 16px;
+	border-radius: 20px;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all 0.2s;
+}
+
+.eweb-pill-studio:hover {
+	background: #e2e8f0;
+}
+
+.eweb-pill-studio.eweb-pill-active,
+.eweb-pill-studio.eweb-pill-studio-active {
+	background: #0ea5e9;
+	color: #fff;
+	border-color: #0ea5e9;
+}
+
+/* Toolbar */
+.eweb-fitness-toolbar {
+	display: flex;
+	justify-content: center;
+	margin-top: 2rem;
+}
+
+.eweb-fitness-print-btn {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	background: transparent;
+	border: 1px solid var(--eweb-muted);
+	color: var(--eweb-text);
+	padding: 0.5rem 1rem;
+	border-radius: var(--radius);
+	font-size: 0.875rem;
+	font-weight: 500;
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+.eweb-fitness-print-btn:hover {
+	background: var(--eweb-text);
+	color: #fff;
+	border-color: var(--eweb-text);
+}

@@ -1,0 +1,78 @@
+/* EWEB Scheduler — Filter Bar & Pills
+ * Scope: filterbar container, type pills, studio pills, filter labels.
+ */
+
+.eweb-fitness-filterbar {
+	background:    var(--eweb-card);
+	padding:       1rem;
+	border-radius: var(--radius);
+	box-shadow:    0 1px 2px 0 rgba(0,0,0,0.05);
+	margin-bottom: 2rem;
+	text-align:    center;
+}
+
+.eweb-fitness-filter-label {
+	font-size:   0.875rem;
+	font-weight: 500;
+	color:       var(--eweb-muted);
+	margin:      0 0 0.75rem 0;
+}
+
+.eweb-fitness-filter-pills {
+	display:         flex;
+	flex-wrap:       wrap;
+	gap:             0.5rem;
+	justify-content: center;
+}
+
+/* Type pills */
+.eweb-pill {
+	border:        none;
+	background:    hsl(82, 30%, 90%);
+	color:         var(--eweb-muted);
+	padding:       0.5rem 1rem;
+	border-radius: 9999px;
+	font-size:     0.875rem;
+	font-weight:   700;
+	cursor:        pointer;
+	transition:    all 0.2s ease;
+	font-family:   var(--font-body);
+}
+
+.eweb-pill:hover {
+	background: hsl(82, 30%, 85%);
+}
+
+.eweb-pill-active {
+	box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+	transform:  scale(1.05);
+}
+
+.eweb-pill-active[data-type="all"] {
+	background: hsl(82, 77%, 45%);
+	color:      #fff;
+}
+
+/* Studio pills */
+.eweb-pill-studio {
+	background:    #f1f5f9;
+	border:        1px solid #e2e8f0;
+	color:         #4b5563;
+	padding:       6px 16px;
+	border-radius: 20px;
+	font-size:     13px;
+	font-weight:   600;
+	cursor:        pointer;
+	transition:    all 0.2s;
+}
+
+.eweb-pill-studio:hover {
+	background: #e2e8f0;
+}
+
+.eweb-pill-studio.eweb-pill-active,
+.eweb-pill-studio.eweb-pill-studio-active {
+	background:   #0ea5e9;
+	color:        #fff;
+	border-color: #0ea5e9;
+}

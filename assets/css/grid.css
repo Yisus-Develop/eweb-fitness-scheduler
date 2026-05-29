@@ -1,0 +1,59 @@
+/* EWEB Scheduler — Schedule Grid
+ * Scope: main grid, weekday columns, weekend columns, responsive breakpoints.
+ */
+
+.eweb-fitness-grid {
+	display:        flex;
+	flex-direction: column;
+	gap:            1rem;
+}
+
+/* Weekdays: 5-col responsive grid */
+.eweb-fitness-weekdays {
+	display:               grid;
+	grid-template-columns: repeat(1, 1fr);
+	gap:                   0.5rem;
+}
+
+@media (min-width: 640px) {
+	.eweb-fitness-weekdays { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 768px) {
+	.eweb-fitness-weekdays { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 1024px) {
+	.eweb-fitness-weekdays { grid-template-columns: repeat(5, 1fr); }
+}
+
+/* Weekend: 2-col max, centered */
+.eweb-fitness-weekend {
+	display:               grid;
+	grid-template-columns: repeat(1, 1fr);
+	gap:                   0.5rem;
+	max-width:             28rem;
+	margin:                0 auto;
+}
+
+@media (min-width: 640px) {
+	.eweb-fitness-weekend { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Day column */
+.eweb-day-col {
+	background:    var(--eweb-card);
+	border-radius: var(--radius);
+	padding:       0.5rem;
+	box-shadow:    0 1px 3px 0 rgba(0,0,0,0.1);
+}
+
+.eweb-day-title {
+	font-family:   var(--font-display);
+	font-size:     1.5rem;
+	text-align:    center;
+	margin:        0 0 1rem 0;
+	padding-bottom: 0.5rem;
+	border-bottom: 2px solid hsl(0, 0%, 90%);
+	letter-spacing: 0.05em;
+}
