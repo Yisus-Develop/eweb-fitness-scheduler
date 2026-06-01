@@ -3,7 +3,7 @@
  * Plugin Name:       EWEB - Fitness Fit & Fun Scheduler
  * Plugin URI:        https://github.com/Yisus-Develop/eweb-fitness-scheduler
  * Description:       Weekly gym schedule manager for Fit & Fun Fitness Camping. Native PHP rendering with PDF export.
- * Version:           2.0.9
+ * Version:           2.0.10
  * Requires at least: 6.0
  * Requires PHP:      8.1
  * Author:            enlaweb
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'EWEB_FITNESS_VERSION', '2.0.9' );
+define( 'EWEB_FITNESS_VERSION', '2.0.10' );
 define( 'EWEB_FITNESS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'EWEB_FITNESS_URL', plugin_dir_url( __FILE__ ) );
 

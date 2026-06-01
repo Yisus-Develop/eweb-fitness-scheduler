@@ -149,7 +149,7 @@ class Eweb_Membership_Settings {
 			// 2. Form Config
 			$form_post = wp_unslash( $_POST['eweb_form'] ?? [] );
 			$form_cfg = [
-				'email_to'       => sanitize_email( $form_post['email_to'] ?? '' ),
+				'email_to'       => implode( ',', array_filter( array_map( 'trim', explode( ',', sanitize_text_field( $form_post['email_to'] ?? '' ) ) ), 'is_email' ) ),
 				'l_name'         => sanitize_text_field( $form_post['l_name'] ?? 'Nome Completo' ),
 				'l_email'        => sanitize_text_field( $form_post['l_email'] ?? 'Email' ),
 				'l_phone'        => sanitize_text_field( $form_post['l_phone'] ?? 'Telefone' ),
@@ -260,7 +260,10 @@ class Eweb_Membership_Settings {
 									<table class="form-table">
 										<tr>
 											<th scope="row"><label><?php esc_html_e( 'Email Destinatário', 'eweb-fitness-scheduler' ); ?></label></th>
-											<td><input type="email" name="eweb_form[email_to]" value="<?php echo esc_attr( $form['email_to'] ); ?>" class="regular-text" /></td>
+											<td>
+												<input type="text" name="eweb_form[email_to]" value="<?php echo esc_attr( $form['email_to'] ); ?>" class="regular-text" />
+												<p class="description"><?php esc_html_e( 'Separe múltiplos emails com vírgulas.', 'eweb-fitness-scheduler' ); ?></p>
+											</td>
 										</tr>
 										<tr>
 											<td colspan="2"><hr><strong>Campos Base (Sempre Obrigatórios)</strong></td>
